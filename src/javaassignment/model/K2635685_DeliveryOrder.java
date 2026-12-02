@@ -27,8 +27,7 @@ public class K2635685_DeliveryOrder {
     private final List<K2635685_OrderObserver> observers = new ArrayList<>();
 
     // Package-private constructor called by K2635685_OrderBuilder
-    public K2635685_DeliveryOrder(String orderId, K2635685_Customer customer, List<K2635685_OrderItem> items,
-                         LocalDate deliveryDate, String deliveryTimeSlot) {
+    public K2635685_DeliveryOrder(String orderId, K2635685_Customer customer, List<K2635685_OrderItem> items, LocalDate deliveryDate, String deliveryTimeSlot) {
         this.orderId = orderId;
         this.customer = customer;
         this.items = Collections.unmodifiableList(new ArrayList<>(items));
@@ -44,10 +43,6 @@ public class K2635685_DeliveryOrder {
 
     public void addObserver(K2635685_OrderObserver observer) {
         if (!observers.contains(observer)) observers.add(observer);
-    }
-
-    public void removeObserver(K2635685_OrderObserver observer) {
-        observers.remove(observer);
     }
 
     private void notifyObservers(String message) {

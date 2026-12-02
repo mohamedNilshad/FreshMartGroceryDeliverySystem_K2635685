@@ -4,9 +4,7 @@
  */
 package javaassignment.service;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import javaassignment.model.K2635685_Customer;
@@ -18,8 +16,7 @@ import javaassignment.model.K2635685_Customer;
 public class K2635685_CustomerService {
     private final Map<String, K2635685_Customer> customersByNic = new LinkedHashMap<>();
 
-    public K2635685_Customer registerCustomer(String nic, String fullName, String contactNumber,
-                                     String deliveryAddress, String email, String password) {
+    public K2635685_Customer registerCustomer(String nic, String fullName, String contactNumber, String deliveryAddress, String email, String password) {
         if (nic == null || nic.isBlank()) {
             throw new IllegalArgumentException("NIC is required.");
         }
@@ -52,8 +49,7 @@ public class K2635685_CustomerService {
         return customer;
     }
 
-    public void updateCustomerProfile(String nic, String fullName, String contactNumber,
-                                      String deliveryAddress, String email) {
+    public void updateCustomerProfile(String nic, String fullName, String contactNumber, String deliveryAddress, String email) {
         K2635685_Customer customer = getCustomerByNic(nic);
         if (fullName != null && !fullName.isBlank()) {
             customer.setFullName(fullName);
@@ -67,9 +63,5 @@ public class K2635685_CustomerService {
         if (email != null && !email.isBlank()) {
             customer.setEmail(email);
         }
-    }
-
-    public List<K2635685_Customer> getAllCustomers() {
-        return new ArrayList<>(customersByNic.values());
     }
 }

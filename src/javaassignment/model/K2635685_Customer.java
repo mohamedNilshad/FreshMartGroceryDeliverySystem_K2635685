@@ -25,8 +25,7 @@ public class K2635685_Customer implements K2635685_OrderObserver {
     private final String passwordHash;
     private static final int PASSWORD_HASH_ITERATIONS = 120_000;
 
-    public K2635685_Customer(String nic, String fullName, String contactNumber, String deliveryAddress,
-                    String email, String password) {
+    public K2635685_Customer(String nic, String fullName, String contactNumber, String deliveryAddress, String email, String password) {
         if (nic == null || nic.isBlank() || fullName == null || fullName.isBlank() ||
             contactNumber == null || contactNumber.isBlank() || deliveryAddress == null || 
             deliveryAddress.isBlank() || email == null || email.isBlank() ||
